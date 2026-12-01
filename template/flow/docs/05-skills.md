@@ -2,6 +2,19 @@
 
 > [索引](../README.md) · 上一节：[目录与加载](04-workspace.md) · 下一节：[健康度](06-health.md)
 
+## 三层，技能挂在发生的那一层
+
+| 层 | 周期 | 这一层挂什么 | 为什么是这些 |
+| --- | --- | --- | --- |
+| **项目层** | 周–月 | `grill-with-docs`、`domain-modeling`、`improve-codebase-architecture`、`retro` | 它们改的是"为什么"和"环境"，不针对单次改动 |
+| **交付层** | 天 | `to-spec`、`codebase-design`、`tdd`、`implement`、`code-review`、`pr` | 它们作用于一次交付的内环与外环 |
+| **会话层** | 小时 | `grilling`、`handoff`、`wait-what` | 它们只管这一次对话，产出不沉淀 |
+| **旁路** | — | `prototype` | 不进主流程，只回写结论 |
+
+**会话层不新建文档。** 它是操作手册，不是流程——写进模板会吃掉加载预算（≤5 文件 / 1400 字），而它只在开工那一刻有用。所以它只在这一页出现。
+
+## 阶段映射
+
 | 阶段 | 用哪些 | 怎么改 |
 | --- | --- | --- |
 | ① | `grill-with-docs` | 输出改到 `intent/goal.md`、`glossary.md` |
