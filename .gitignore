@@ -1,0 +1,7 @@
+# 忽略 WorkBuddy 的会话状态与记忆，它们不属于仓库内容
+.workbuddy/
+
+# 系统噪音
+.DS_Store
+Thumbs.db
+desktop.ini
