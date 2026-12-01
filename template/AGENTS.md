@@ -27,10 +27,20 @@
 
 1. 读 `.agents/work/current.md` —— 现在哪个阶段、**下个动作**是什么
 2. 读 `.agents/intent/goal.md` —— 为什么做这个，明确不做什么
-3. **下个动作里带技能名，就调那个 skill。** 例如写着「用 `grill-with-docs` 拷问意图」，就是调用它，不要自己临场发挥
+3. **下个动作里带技能名，就调那个 skill。** 例如写着「用 `stage-intent` 拷问意图」，就是调用它，不要自己临场发挥
 4. 要知道这一步怎么算做完，读 `flow/docs/02-stages/` 里当前阶段那份的「开工」块和出口判据
 
 第 3 步最容易漏。**技能不会自己触发，必须被点名。** 没点名就自己干，等于这套流程没跑——你得到的是普通对话，不是一个可追的因果链。
+
+### 为什么是三关各一个 `stage-*` 技能
+
+`.workbuddy/skills/` 里有 `stage-intent`、`stage-behavior`、`stage-implement`，它们是三关的入口。**它们能被你自动调用**，所以「下个动作」写成它们就真的会跑起来。
+
+Matt 原版的 `grill-with-docs`、`to-spec`、`to-tickets` 写不了：它们的 `SKILL.md` 里标了 `disable-model-invocation: true`，这一行会把技能从你的可见名单里摘掉——你看不见，也就调不动，只有人手动 `/` 点名才行。那三关恰好是最需要自动触发的三关。
+
+**别把那三个 `stage-*` 技能也加上这个标记**，加了这个流程就回到「必须人点」的状态。
+
+结构与对账没有对应的入口技能，因为 `codebase-design`、`code-review`、`pr` 本来就能自己调。
 
 ## 判断这个需求从哪进
 

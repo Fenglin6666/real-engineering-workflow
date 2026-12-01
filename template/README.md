@@ -26,9 +26,10 @@
 ## 30 秒上手
 
 ```bash
-# 1. 拷到项目根目录（三个都要，缺 AGENTS.md 就等于没这套流程）
+# 1. 拷到项目根目录（四个都要，缺 AGENTS.md 就等于没这套流程）
 cp -r flow-agents-template/flow      your-project/
 cp -r flow-agents-template/.agents   your-project/
+cp -r flow-agents-template/.workbuddy your-project/
 cp    flow-agents-template/AGENTS.md your-project/
 
 # 2. 填第一个文件（也是唯一必须人填的）
@@ -40,6 +41,8 @@ cp    flow-agents-template/AGENTS.md your-project/
 ```
 
 **为什么必须有 `AGENTS.md`**：Agent 打开项目时只认这个文件。少了它，`.agents/` 和 `flow/` 就是两个它不会去看的目录——你说「开始吧」，它会凭自己理解干，而不会去拷问你。这是实测出来的第一个坑。
+
+**为什么还要 `.workbuddy/skills/`**：`.agents/` 里的技能是文档，模型不一定读；能主动调用的只有它技能名单里的那些。三个 `stage-*` 就是三关的入口，让「下个动作」里点名的技能真的存在。没有它们，前三关只能由你手动 `/` 点名——细节见[技能接口](flow/docs/05-skills.md)。
 
 项目本来就有 `AGENTS.md` 的话，**合并，不要覆盖**，把「开工协议」那一节搬进去即可。
 
@@ -86,6 +89,12 @@ flow/                        流程说明书（通用，不常驻上下文）
   pits/
     repeated.md              同一个坑踩第二次才写
     excluded.md              想清楚但没做的决定
+
+.workbuddy/                  技能目录（WorkBuddy 从这儿加载，不是 .agents/）
+  skills/
+    stage-intent/            意图入口：拷问五个字段，不写代码
+    stage-behavior/          行为入口：裁成 B-*.md，拒绝技术决策
+    stage-implement/         实现入口：切纵向切片，遇停工五条先停
 ```
 
 ---
@@ -202,6 +211,9 @@ flow/                        流程说明书（通用，不常驻上下文）
 
 ## 版本
 
+- **v1.11**（2026-12-01）：加三个**入口技能** `stage-intent` / `stage-behavior` / `stage-implement`。
+  起因：实测「说一句我们来做用户服务，它直接动手」不是措辞问题，是权限问题——Matt 的 `grill-with-docs`、`to-spec`、`to-tickets` 都标了 `disable-model-invocation: true`，这一行把技能从模型的可见名单里摘掉，`AGENTS.md` 里再怎么点名也调不动。
+  做法：三关各一个不带该标记的薄入口，进去之后仍按 `flow/docs/02-stages/` 执行。结构与对账不做入口——它们的技能本来就能自动调用。
 - **v1.10**（2026-12-01）：**全文取消阶段编号**，一律说意图、行为、结构、实现、对账、上线，对账里两个环说内环、外环。
   起因：大阶段里套着小环，`⑤` 到底指对账还是指其中一环，读的人得回头查表；改名字之后，「回行为」比「回 ②」少一次翻译。
 - **v1.9**（2026-12-01）：补「已有项目首次接入」——老项目没有 `.agents/`，`goal.md` 的问法也不同（问「它现在替谁解决什么」，不是「现在怎么凑合」）。回填，不重写。

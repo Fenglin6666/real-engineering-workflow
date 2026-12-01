@@ -2,7 +2,7 @@
 
 - **阶段**：{{意图}}
 - **上个签字页**：`{{intent/goal.md（YYYY-MM-DD）}}`
-- **下个动作**：用 `grill-with-docs` 拷问意图的五个字段
+- **下个动作**：用 `stage-intent` 拷问意图的五个字段
 
 <!--
 「下个动作」有固定格式，**必须带技能名**：`用 `<skill>` <做什么>`。
@@ -10,6 +10,11 @@
 
 为什么格式要管这么死：技能不会自己触发。下个动作里不点名，Agent 就会自己临场发挥，
 你得到的是普通对话而不是这条因果链。这一行是技能的唯一触发器。
+
+**点名要落在能被自动调用的技能上。** 三关用 `stage-intent` / `stage-behavior` /
+`stage-implement`（这三个没有 disable-model-invocation，Agent 看得见）；结构用
+`codebase-design`，对账用 `code-review`。写 `grill-with-docs` 这类标记了
+disable-model-invocation 的技能等于没点名——Agent 调不动，只会自己临场发挥。
 
 阶段切换时改这三行。多写就不是游标了，是进度报告——那些 git 里已有。
 -->

@@ -8,9 +8,9 @@
 
 ## 开工
 
-**技能**：`grill-with-docs`（拷问并落盘）；术语定不下来时加 `domain-modeling`
+**技能**：`stage-intent`（本模板自带，意图阶段的入口；它内部再调 `grilling` + `domain-modeling`）
 
-> 用 grill-with-docs 拷问我：这个项目要解决什么问题。一轮问完现在能问的，每个问题给出你的推荐答案，不要一次问十个。
+> 用 stage-intent 进入意图阶段：先读 `current.md` 和 `goal.md`，再拷问我这个项目要解决什么问题。一轮问完现在能问的，每个问题给出你的推荐答案，不要一次问十个。
 
 ## 入口闸门
 

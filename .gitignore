@@ -1,6 +1,11 @@
 # 忽略 WorkBuddy 的会话状态与记忆，它们不属于仓库内容
 .workbuddy/
 
+# 例外：模板自带的三关入口技能属于交付物，必须进仓库
+# （放在这儿的理由见 template/flow/docs/05-skills.md）
+!template/.workbuddy/
+!template/.workbuddy/**
+
 # 系统噪音
 .DS_Store
 Thumbs.db

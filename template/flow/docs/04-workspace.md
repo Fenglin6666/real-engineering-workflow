@@ -26,8 +26,21 @@
   pits/
     repeated.md              # 重复踩的坑（同一条路走第二次才写）
     excluded.md              # 排除的判断（未验证，标注清楚）
-  skills/                    # 可选，只放这个项目专用的能力
 ```
+
+## 技能在另一个目录
+
+`.workbuddy/skills/` 和 `.agents/` 是平级的两套东西，容易混：
+
+| | `.agents/` | `.workbuddy/skills/` |
+| --- | --- | --- |
+| 是什么 | 项目知识，人写的 | 技能包，宿主加载 |
+| 谁来读 | Agent 按需读（要它主动打开） | 宿主持久注入技能名单（名字 + 描述） |
+| 放错会怎样 | 读得慢一点 | **等于没装** |
+
+**技能放错目录是静默失效**：没有报错，只是 Agent 从来没看见它。加载路径由宿主写死——WorkBuddy 认 `.workbuddy/skills/`，Claude Code 认 `.claude/skills/`。`.agents/skills/` 不存在，这条路走不通。
+
+三个 `stage-*` 入口放在项目里而不是用户级，因为它们指着的正是这个项目的 `.agents/` 与 `flow/`。通用能力（`tdd`、`code-review`）装在用户级，不属于任何单个项目。
 
 ## 不放这里的
 
