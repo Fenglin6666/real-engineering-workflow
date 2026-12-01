@@ -26,17 +26,22 @@
 ## 30 秒上手
 
 ```bash
-# 1. 拷到项目根目录
+# 1. 拷到项目根目录（三个都要，缺 AGENTS.md 就等于没这套流程）
 cp -r flow-agents-template/flow      your-project/
 cp -r flow-agents-template/.agents   your-project/
+cp    flow-agents-template/AGENTS.md your-project/
 
 # 2. 填第一个文件（也是唯一必须人填的）
 #    .agents/intent/goal.md —— 问题 / 目标 / 成功判据 / 不做什么 / 硬约束
 
 # 3. 让 AI 先读这两个文件再动手
-#    .agents/README.md      （加载协议：按任务读，不按阶段整体读）
-#    .agents/work/current.md（游标：现在在第几阶段、下个动作是什么）
+#    AGENTS.md              （开工协议：四步，第三步是"下个动作带技能名就调那个 skill"）
+#    .agents/work/current.md（游标：现在哪个阶段、下个动作是什么）
 ```
+
+**为什么必须有 `AGENTS.md`**：Agent 打开项目时只认这个文件。少了它，`.agents/` 和 `flow/` 就是两个它不会去看的目录——你说「开始吧」，它会凭自己理解干，而不会去拷问你。这是实测出来的第一个坑。
+
+项目本来就有 `AGENTS.md` 的话，**合并，不要覆盖**，把「开工协议」那一节搬进去即可。
 
 填 `goal.md` 时唯一要卡住的地方：**能说出一句"谁在什么场景遇到什么问题，现在怎么凑合"**。说不出来就还在探索，别进 ①。
 
@@ -45,6 +50,7 @@ cp -r flow-agents-template/.agents   your-project/
 ## 目录
 
 ```
+AGENTS.md                    开工协议：Agent 一进来就读这个，四步，第三步点名技能
 flow/                        流程说明书（通用，不常驻上下文）
   README.md                  五阶段索引 + 变更记录
   docs/
@@ -196,6 +202,7 @@ flow/                        流程说明书（通用，不常驻上下文）
 
 ## 版本
 
+- **v1.7**（2026-12-01）：补 `AGENTS.md` 作为开工协议入口（缺它 Agent 不会去看 `.agents/` 和 `flow/`）；`current.md` 的「下个动作」改为固定格式 `用 <skill> <做什么>`，成为技能的唯一触发器；`.agents/README.md` 与 `flow/README.md` 的"不常驻"各自加了强制例外
 - **v1.6**（2026-12-01）：每个阶段加「开工」块（技能 + 第一句 + 换手时机），技能从集中表挪到发生时的那一页；`05-skills` 只留索引并补上 `to-tickets` / `implement-spec` / `research`；四个产物模板加 `## 记录` 段，规则四那一行第一次有了容器
 - **v1.5**（2026-12-01）：新增 `flow/docs/06-runtime.md`——⑥ 之后的线上反馈入口：巡检 → 聚类 → 带证据建单 → 走 ⑤ 的归因，其中「回 ①」表示这是一个新问题，不是目标偏移；**健康度撤出流程**，降级为概念（`docs/notes/`），因为目的、挂载点、评审人三样都没定
 - **v1.4**（2026-12-01）：⑤ 拆成内环与外环，门禁不对称（内环挡住合并，外环只挡准出并强制归因）；归因分「回阶段」与「重跑」两栏，重跑三次还红即说明该回阶段；② 改为逐条滚，单条 B 签字后即可造用例；明确项目层/交付层/会话层三层结构

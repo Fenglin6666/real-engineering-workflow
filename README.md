@@ -6,7 +6,7 @@
 
 | 位置 | 是什么 | 谁在用 |
 | --- | --- | --- |
-| **`template/flow/` + `template/.agents/`** | **交付物**。拷进项目的两个目录，共 32 个文件 | 真正开工的项目 |
+| **`template/AGENTS.md` + `template/flow/` + `template/.agents/`** | **交付物**。拷进项目的三样，共 33 个文件 | 真正开工的项目 |
 | `template/README.md` | 模板的说明书，**不拷走** | 拷之前读 |
 | 根 `GLOSSARY.md` | 这套流程自己的领域模型 | 读设计的人 |
 | `docs/` | 过程记录：ADR、提案、调研 | 同上，见 [`docs/README.md`](./docs/README.md) |
@@ -22,7 +22,10 @@
 ```bash
 cp -r template/flow     your-project/
 cp -r template/.agents  your-project/
+cp    template/AGENTS.md your-project/
 ```
+
+三个都要。**少了 `AGENTS.md`，Agent 打开项目时不会去看另外两个目录**——它会凭自己理解干，而不是拷问你。这是实测出来的第一个坑。
 
 然后只填一个文件：`your-project/.agents/intent/goal.md`。填的时候唯一要卡住的地方是能说出一句"谁在什么场景遇到什么问题，现在怎么凑合"——说不出来就还在探索，别进 ①。
 
