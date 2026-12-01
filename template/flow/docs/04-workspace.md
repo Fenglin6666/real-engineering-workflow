@@ -7,22 +7,22 @@
 ```
 .agents/                     # 只放知识，不放配置
   intent/
-    goal.md                  # ① 目标、不做什么、硬约束
-    glossary.md              # ① 术语表，② 填实
-    behaviors/B-001.md       # ② 行为契约 = 测试规格
-    evals/catalog.md         # ② 评测契约 = 语料目录 + 判据 + 跑法
+    goal.md                  # 意图：目标、不做什么、硬约束
+    glossary.md              # 意图建术语表，行为阶段填实
+    behaviors/B-001.md       # 行为契约 = 测试规格
+    evals/catalog.md         # 评测契约 = 语料目录 + 判据 + 跑法
     structure/
-      overview.md            # ③ 模块清单、依赖方向
-      stack.md               # ③ 选型 + 为什么不是别的
-      data.md                # ③ 数据模型
+      overview.md            # 模块清单、依赖方向
+      stack.md               # 选型 + 为什么不是别的
+      data.md                # 数据模型
   rules/
     coding.md                # 注释、函数长度、命名、提交格式
     review.md                # CR 四问
     roles.md                 # 谁能签字、谁能 CR、谁能改 rules
   work/
     current.md               # 游标：当前阶段 / 上个签字页 / 下个动作
-    issues/                  # 问题与缺陷，从 ⑤ 归因产生
-    tickets/T-001.md         # ④ 纵向切片
+    issues/                  # 问题与缺陷，从对账归因产生
+    tickets/T-001.md         # 实现：纵向切片
   pits/
     repeated.md              # 重复踩的坑（同一条路走第二次才写）
     excluded.md              # 排除的判断（未验证，标注清楚）
