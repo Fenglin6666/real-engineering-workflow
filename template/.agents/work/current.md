@@ -16,6 +16,9 @@
 `codebase-design`，对账用 `code-review`。写 `grill-with-docs` 这类标记了
 disable-model-invocation 的技能等于没点名——Agent 调不动，只会自己临场发挥。
 
+这些 `stage-*` 技能是可选的（见仓库 docs/skills/）。没装时这里就写阶段页里的
+第一句，并在后面注明「技能未装，按开工块执行」。
+
 阶段切换时改这三行。多写就不是游标了，是进度报告——那些 git 里已有。
 -->
 

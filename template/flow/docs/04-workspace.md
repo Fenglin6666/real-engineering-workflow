@@ -40,7 +40,9 @@
 
 **技能放错目录是静默失效**：没有报错，只是 Agent 从来没看见它。加载路径由宿主写死——WorkBuddy 认 `.workbuddy/skills/`，Claude Code 认 `.claude/skills/`。`.agents/skills/` 不存在，这条路走不通。
 
-三个 `stage-*` 入口放在项目里而不是用户级，因为它们指着的正是这个项目的 `.agents/` 与 `flow/`。通用能力（`tdd`、`code-review`）装在用户级，不属于任何单个项目。
+三个 `stage-*` 入口如果要装，放在**项目里**而不是用户级，因为它们指着的正是这个项目的 `.agents/` 与 `flow/`。通用能力（`tdd`、`code-review`）装在用户级，不属于任何单个项目。
+
+模板本身不发这三个技能——它们是宿主专属的补丁，混进通用模板会绑死工具。源文件在仓库 `docs/skills/`。
 
 ## 谁会被自动读进来
 

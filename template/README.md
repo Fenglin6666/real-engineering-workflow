@@ -26,10 +26,9 @@
 ## 30 秒上手
 
 ```bash
-# 1. 拷到项目根目录（四个都要，缺 AGENTS.md 就等于没这套流程）
+# 1. 拷到项目根目录（三个都要，缺 AGENTS.md 就等于没这套流程）
 cp -r flow-agents-template/flow      your-project/
 cp -r flow-agents-template/.agents   your-project/
-cp -r flow-agents-template/.workbuddy your-project/
 cp    flow-agents-template/AGENTS.md your-project/
 
 # 2. 填第一个文件（也是唯一必须人填的）
@@ -42,7 +41,7 @@ cp    flow-agents-template/AGENTS.md your-project/
 
 **为什么必须有 `AGENTS.md`**：它是宿主唯一会自动注入的文件（首轮一次，超 8000 字符截断，Ask 模式不注入）；`.agents/` 里的东西不会被自动加载，只能等模型自己去打开。少了它，`.agents/` 和 `flow/` 就是两个它不会去看的目录——你说「开始吧」，它会凭自己理解干，而不会去拷问你。这是实测出来的第一个坑。
 
-**为什么还要 `.workbuddy/skills/`**：`.agents/` 里的技能是文档，模型不一定读；能主动调用的只有它技能名单里的那些。三个 `stage-*` 就是三关的入口，让「下个动作」里点名的技能真的存在。没有它们，前三关只能由你手动 `/` 点名——细节见[技能接口](flow/docs/05-skills.md)。
+**三个 `stage-*` 入口技能是可选的，不随模板走。** 它们解决的是「前三关该用的技能模型调不动」——`grill-with-docs`、`to-spec`、`to-tickets` 都标了 `disable-model-invocation`，被从模型可见名单里摘掉了。需要时从仓库的 `docs/skills/` 手动拷进项目的 `.workbuddy/skills/`。不装也能跑，只是前三关得你自己 `/` 点名。细节见[技能接口](flow/docs/05-skills.md)。
 
 项目本来就有 `AGENTS.md` 的话，**合并，不要覆盖**，把「开工协议」那一节搬进去即可。
 
@@ -89,13 +88,9 @@ flow/                        流程说明书（通用，不常驻上下文）
   pits/
     repeated.md              同一个坑踩第二次才写
     excluded.md              想清楚但没做的决定
-
-.workbuddy/                  技能目录（WorkBuddy 从这儿加载，不是 .agents/）
-  skills/
-    stage-intent/            意图入口：拷问五个字段，不写代码
-    stage-behavior/          行为入口：裁成 B-*.md，拒绝技术决策
-    stage-implement/         实现入口：切纵向切片，遇停工五条先停
 ```
+
+> 入口技能不在这里。它们是可选的附加件，见仓库 `docs/skills/`。
 
 ---
 
@@ -211,6 +206,9 @@ flow/                        流程说明书（通用，不常驻上下文）
 
 ## 版本
 
+- **v1.14**（2026-12-01）：**入口技能移出交付物**。模板只留 `flow/` + `.agents/` + `AGENTS.md` 三样，`.workbuddy/skills/` 不再随模板拷。
+  理由：那三个技能是 WorkBuddy 专属的补丁，混在通用模板里既脏又绑死宿主；而且它们解决的是同一件事的一个特例，不该占交付物的位置。
+  技能本身没删，挪到仓库 `docs/skills/`，需要时手动装到项目的 `.workbuddy/skills/`。`AGENTS.md` 与 `current.md` 都加了退路：技能不存在就按阶段页的「开工」块执行。
 - **v1.13**（2026-12-01）：**重写 `AGENTS.md`**。原来 2304 字符里大半是「为什么这样设计」，那是写给维护者的，模型不需要。
   改成 1438 字符的纯操作手册：三条硬约束 → 每次开工五步 → 五关表（入口技能 + 出口判据）→ 从哪进 → 记录 → 不要 → 说法。
   新增一条行为钩子：**先声明再动手**——先说「现在在第几关、用哪个技能、出口是什么」，再动手。说错了你能当场纠正，跳过也留下了痕迹。

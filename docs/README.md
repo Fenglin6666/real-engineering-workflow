@@ -1,6 +1,6 @@
 # docs/ 是什么
 
-这里放**过程记录**，一律不随模板分发。交付物只有两个目录：`template/flow/` 和 `template/.agents/`。
+这里放**过程记录**，一律不随模板分发。交付物只有三样：`template/AGENTS.md`、`template/flow/`、`template/.agents/`。
 
 | 目录 | 放什么 | 什么时候读 |
 | --- | --- | --- |
@@ -9,6 +9,7 @@
 | `notes/` | 调研、概念草稿、还没想清的东西 | 需要背景时 |
 | `handoff/` | 换会话、换人时的交接单 | 接手这件事的第一屏 |
 | `agents/` | Matt 技能库的 per-repo 配置 | Agent 自己读，人不用管 |
+| `skills/` | 三个 `stage-*` 入口技能，手动装才生效 | 想给前三关装自动触发时 |
 
 **判断标准只有一条**：会不会被 `cp -r` 拷进项目？会 → `template/`；不会 → `docs/`。
 
