@@ -2,16 +2,18 @@
 
 一套人机协作开发流程的设计记录，以及可拷进任意项目的模板。
 
-## 这个仓库有两层，别混
+## 这个仓库只产出一件东西
 
 | 位置 | 是什么 | 谁在用 |
 | --- | --- | --- |
-| 根目录 `GLOSSARY.md` + `docs/adr/` | **这套流程自己的**领域模型与设计决策 | 读设计的人 |
-| `template/` | **拷给别的项目用**的模板（含 `{{占位符}}`） | 真正开工的项目 |
-| `docs/plan/` | 还没落定的重构方案 | 参与评审的人 |
-| `docs/agents/` | Matt 技能库的 per-repo 配置 | Agent |
+| **`template/flow/` + `template/.agents/`** | **交付物**。拷进项目的两个目录，共 32 个文件 | 真正开工的项目 |
+| `template/README.md` | 模板的说明书，**不拷走** | 拷之前读 |
+| 根 `GLOSSARY.md` | 这套流程自己的领域模型 | 读设计的人 |
+| `docs/` | 过程记录：ADR、提案、调研 | 同上，见 [`docs/README.md`](./docs/README.md) |
 
-> **v2.0 规划草案在 [`docs/plan/v2.md`](./docs/plan/v2.md)，尚未评审。** 它会改掉下面第 3 条取舍的切分方式——若先读了那一节，再读规划会更顺。
+**其余全是过程记录，不随模板走。** 判断标准只有一条：会不会被 `cp -r` 拷进项目。
+
+> v2.0 的框架提案在 [`docs/plan/v2.md`](./docs/plan/v2.md)，**提案存档，不是待办**。它会改掉下面第 3 条取舍的切分方式。
 
 根目录的 `GLOSSARY.md` 说的是"决定 / 承诺 / 前提 / 健康度"这些**流程概念**；`template/.agents/intent/glossary.md` 是留给项目填**业务术语**的空位。两者不是一回事，不要互相同步。
 
@@ -49,5 +51,5 @@ cp -r template/.agents  your-project/
 
 ## 参考
 
-- [`Matt-Skills-工程工作流.md`](./Matt-Skills-工程工作流.md)：mattpocock/skills 的流程梳理
+- [`docs/notes/matt-skills-流程梳理.md`](./docs/notes/matt-skills-流程梳理.md)：mattpocock/skills 的流程梳理
 - [`AGENTS.md`](./AGENTS.md)：Agent 技能的读法
