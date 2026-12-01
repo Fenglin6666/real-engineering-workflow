@@ -11,11 +11,13 @@
 3. 规格里每条验证项都要写出怎么验；验不了的写 `未定`。**结果栏空着就是没验。**
 4. 动接口或数据形状，先改规格的「实现决定」，再改代码。
 5. 出了问题先归因——规格漏了、方案不成立、实现写错、还是环境——写进 issue 再动手。
+6. 写代码前读 `.agents/coding.md`，里面的约定优先于你的默认习惯。
 
 技术方案就在对话里画，用 `codebase-design` 的词汇（module / interface / seam / depth）。定下来、以后不会轻易改的，写成一篇 ADR，一段话即可。
 
 ## 产物
 
 - `.agents/specs/NNN-<slug>.md` — 一个功能一份。写完冻住，改动走新版本
+- `.agents/coding.md` — 编码约定，只写默认会做错的地方
 - `docs/adr/NNNN-<slug>.md` — 一次决定一段话
 - 远端 issue — 用 `.agents/issue-template.md` 的格式
