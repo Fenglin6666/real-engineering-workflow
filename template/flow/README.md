@@ -67,6 +67,8 @@
 
 ## 变更
 
+- **v1.12**（2026-12-01）：补「谁会被自动读进来」。查宿主实现确认：`CODEBUDDY.md` / `.codebuddy/CODEBUDDY.md` / `AGENTS.md` 三选一，**只在首轮注入**，超 8000 字符截断，Ask 模式不注入；`<project_layout>` 跳过 `.` 开头的目录，所以 `.agents/`、`.workbuddy/` 连名字都不出现。
+  结论写进 `04-workspace.md`：`.agents/` 是「可查」不是「已知」；一条规则如果漏读会让流程跑歪，就不能只存在于 `.agents/`。也解释了长会话为什么容易跑偏——压缩之后注入的 `AGENTS.md` 只剩摘要。
 - **v1.11**（2026-12-01）：加三个**入口技能** `stage-intent` / `stage-behavior` / `stage-implement`，放在 `.workbuddy/skills/`。
   起因：实测「说一句『我们来做用户服务』它直接动手」不是措辞问题，是权限问题——`grill-with-docs`、`to-spec`、`to-tickets` 的 `SKILL.md` 里都有 `disable-model-invocation: true`，这一行把技能从模型的可见名单里摘掉，`AGENTS.md` 里再怎么点名也调不动。
   做法：三关各一个不带该标记的薄入口，进去仍按对应阶段页的「开工」块执行；没装底层技能也能用（入口里写了退化路径）。结构与对账不做入口——`codebase-design`、`code-review`、`pr` 本来就能自动调用。
